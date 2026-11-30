@@ -13,17 +13,29 @@ There are 4 repositories that provide the complete setup:
 - Library binary dependencies for ipu7-camera-hal
 - Header files for those libraries
 
+> **Note:**
+> - Default libraries under `lib/` and headers under `include/ipu*` are built for **Ubuntu 26.04**.
+> - For **Ubuntu 24.04**, use the shared libraries under `lib/ubuntu24.04_so/` and overlay the updated headers from `include/ubuntu24.04/`.
+
 ## Deployment
 ipu7-camera-bins should be copied to build server and target
-```
+
+```bash
 # Runtime files
 mkdir -p /lib/firmware/intel/ipu
 cp -r ipu7-camera-bins/lib/firmware/intel/ipu/*.bin /lib/firmware/intel/ipu
 # For developers using engineer samples, try use unsigned FW if authenticate fail:
 # cp -r ipu7-camera-bins/lib/firmware/intel/ipu/unsigned/*.bin /lib/firmware/intel/ipu
+
+# Copy shared libraries for Ubuntu 26.04 (default):
 cp -P ipu7-camera-bins/lib/lib* /usr/lib/
+# Or for Ubuntu 24.04:
+# cp -P ipu7-camera-bins/lib/ubuntu24.04_so/lib* /usr/lib/
+
 # Development files
 mkdir -p /usr/include/ipu7 /usr/lib/pkgconfig
-cp -r ipu7-camera-bins/include/* /usr/include/
+cp -r ipu7-camera-bins/include/ipu* /usr/include/
+# For Ubuntu 24.04, overlay updated headers:
+# cp -r ipu7-camera-bins/include/ubuntu24.04/* /usr/include/
 cp -r ipu7-camera-bins/lib/pkgconfig/* /usr/lib/pkgconfig/
 ```
