@@ -1587,6 +1587,7 @@ typedef struct
     uint8_t enable_statistics_output;
     uint16_t ctc_net_file_version[CTC_NET_VERSION_SIZE];
     uint8_t ctc_net_checksum[CTC_NET_CRC_CODE_SIZE];
+    uint8_t sap_skip_interval;
 } seg_net_info_t;
 
 #define B2B_NOISE_MODEL_B_COEFF_COUNT 3U
